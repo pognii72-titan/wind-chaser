@@ -54,7 +54,7 @@ const SPEEDS=[1,2,3,5,7,10];
 let speed=10,paused=false,brk=false;
 let PXP=1.2;
 const PPS=.7;
-const VER='34';
+const VER='35';
 const BOARD_ID='AKfycbyjKLegS_gT94f31GUnWfOott-m8R0j0CbU9SHU3p1n24sgtyfmyo6Mh5YEECFkZijc';
 function boardUrl(){return BOARD_ID?'https:'+'/'+'/script.google.com/macros/s/'+BOARD_ID+'/exec':'';}
 function nickOk(){return String(SET.name||'').trim().length>=2;}
@@ -597,6 +597,7 @@ document.head.appendChild(Object.assign(document.createElement('style'),{textCon
   +'#wrap button{font-size:21px!important}#wrap button.sub{font-size:14px!important}'
   +'#dayRow{margin-top:8px}#wrap button.day{margin:3px 3px 0;padding:4px 9px;line-height:1.15;min-width:74px}#wrap button.day small{font-size:11px;opacity:.9}#wrap button.day.on{border-color:#ffe07a;background:#0b5a86;color:#ffe07a;box-shadow:0 0 10px #39c2ff}'
   +'#menu .col{display:flex;flex-direction:column;gap:8px}#menu button{margin:0!important}#menu button.sub{font-size:16px!important;padding:8px 14px}#menu .help p{text-align:left;margin:4px 0!important}'
+  +'#btnStory{border-color:#ffe07a;background:#8a5a00;color:#fff4cf;animation:storyGlow 1.6s ease-in-out infinite}#btnStory:hover{background:#a86f00}@keyframes storyGlow{0%,100%{box-shadow:0 0 0 0 rgba(255,224,122,.75)}50%{box-shadow:0 0 0 10px rgba(255,224,122,0)}}'
   +'#rank{background:rgba(4,20,36,.95)!important}#rank table{font-size:17px!important}#rank td{padding:1px 12px}#rank td:first-child{color:inherit}#rankBody{max-height:62%;overflow:auto}'
   +'#nickRow{margin:6px 0 2px}#joinLbl{font-size:17px;cursor:pointer;margin-right:10px}#join{width:18px;height:18px;vertical-align:-3px}#nick{font:inherit;font-size:18px;width:210px;padding:5px 10px;text-align:center;border:2px solid #8fc4de;border-radius:6px;background:#06243a;color:#fff4cf;outline:none;user-select:text}#nickMsg{display:block;min-height:1.2em;font-size:14px;color:#ff9a8a}'
   +'#help{background:rgba(4,20,36,.95)!important}#help .grid{display:grid;grid-template-columns:repeat(3,auto);gap:12px 30px;justify-content:center;align-items:start;margin-top:4px}html.pt #help .grid{grid-template-columns:auto}#help .blk{text-align:left}#help h3{margin:0 0 5px;color:#ffe9a8;font-size:19px}#help .blk p{margin:3px 0!important;font-size:15px!important;line-height:1.4;white-space:nowrap}html.pt #help .blk p{font-size:19px!important}html.pt #help h3{font-size:23px}#help .blk b{display:inline-block;min-width:84px;color:#ffe07a}html.pt #help .blk b{min-width:108px}'
@@ -669,7 +670,7 @@ function el(tag,props,html){const x=Object.assign(document.createElement(tag),pr
   const joinSync=()=>{$('join').checked=!!SET.join; $('nick').classList.toggle('hide',!SET.join); if(!SET.join)$('nickMsg').textContent='';};
   $('join').onchange=e=>{SET.join=e.target.checked; saveSet(); joinSync(); if(SET.join)$('nick').focus();}; joinSync();
   $('nick').value=String(SET.name||'').slice(0,12); $('nick').oninput=e=>{SET.name=e.target.value.slice(0,12); saveSet(); if(nickOk()){e.target.style.borderColor=''; $('nickMsg').textContent='';}};
-  if(T.intro&&typeof drawIntro==='function')$('btnStart').parentNode.appendChild(el('button',{className:'sub',onclick:introOpen},'이야기 보기'));
+  if(T.intro&&typeof drawIntro==='function')$('btnStart').parentNode.appendChild(el('button',{id:'btnStory',onclick:introOpen},'이야기 보기'));
   if(T.guide)$('btnStart').parentNode.appendChild(el('button',{className:'sub',onclick:helpOpen},'도움말'));
   if(boardUrl()){$('btnStart').parentNode.appendChild(el('button',{className:'sub',onclick:rankOpen},'순위')); $('btnLog').before(el('button',{className:'sub',onclick:rankOpen},'순위'));}
   const tb=$('endTbl'),box=el('div'); box.style.cssText='display:flex;flex-wrap:wrap;gap:6px 34px;justify-content:center;align-items:flex-start'; tb.before(box); box.appendChild(tb); box.appendChild(el('table',{id:'endTop'}));
