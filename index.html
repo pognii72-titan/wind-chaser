@@ -54,7 +54,7 @@ const SPEEDS=[1,2,3,5,7,10];
 let speed=10,paused=false,brk=false;
 let PXP=1.2;
 const PPS=.7;
-const VER='33';
+const VER='34';
 const BOARD_ID='AKfycbyjKLegS_gT94f31GUnWfOott-m8R0j0CbU9SHU3p1n24sgtyfmyo6Mh5YEECFkZijc';
 function boardUrl(){return BOARD_ID?'https:'+'/'+'/script.google.com/macros/s/'+BOARD_ID+'/exec':'';}
 function nickOk(){return String(SET.name||'').trim().length>=2;}
@@ -591,7 +591,7 @@ function restart(){if(S.run&&S.log.length)saveRun(false,true,'restart'); S.run=f
 document.head.appendChild(Object.assign(document.createElement('style'),{textContent:
   '.hide{display:none!important}'
   +'.ov,#intro{inset:auto!important;left:0!important;top:0!important;width:var(--bw);height:var(--bh);box-sizing:border-box;transform-origin:0 0}'
-  +'html.pt .ov h1{font-size:46px!important}html.pt #mVer{font-size:26px!important}html.pt .ov{padding:20px 22px!important}html.pt #menu .col{min-width:300px!important}'
+  +'html.pt .ov h1{font-size:46px!important}html.pt #mVer,html.pt #sVer{font-size:26px!important}html.pt .ov{padding:20px 22px!important}html.pt #menu .col{min-width:300px!important}'
   +'#intro{position:absolute;display:flex;flex-direction:column;justify-content:flex-end}'
   +'.ov h1{font-size:58px!important}.ov h2{font-size:32px!important}.ov p{font-size:16px!important;margin:3px 0!important}.ov table{font-size:16px!important}.ov .rank{font-size:70px!important}'
   +'#wrap button{font-size:21px!important}#wrap button.sub{font-size:14px!important}'
@@ -664,6 +664,7 @@ if(TOP)addEventListener('blur',()=>{if(S.run&&S.gt>1&&!isLive()&&!away)menuOpen(
 function el(tag,props,html){const x=Object.assign(document.createElement(tag),props||{}); if(html!=null)x.innerHTML=html; return x;}
 (function build(){
   const row=el('div',{id:'dayRow'}); $('btnStart').parentNode.before(row);
+  $('start').appendChild(el('div',{id:'sVer'},'v'+VER)); $('sVer').style.cssText='position:absolute;right:16px;bottom:12px;font-size:20px;font-weight:bold;opacity:.85';
   const nk=el('div',{id:'nickRow',className:boardUrl()?'':'hide'},'<label id="joinLbl"><input type="checkbox" id="join"> 순위에 참가</label><input id="nick" maxlength="12" autocomplete="off" spellcheck="false" placeholder="별명 (2자 이상)"><span id="nickMsg"></span>'); row.before(nk);
   const joinSync=()=>{$('join').checked=!!SET.join; $('nick').classList.toggle('hide',!SET.join); if(!SET.join)$('nickMsg').textContent='';};
   $('join').onchange=e=>{SET.join=e.target.checked; saveSet(); joinSync(); if(SET.join)$('nick').focus();}; joinSync();
