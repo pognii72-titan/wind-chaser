@@ -54,7 +54,7 @@ const SPEEDS=[1,2,3,5,7,10];
 let speed=10,paused=false,brk=false;
 let PXP=1.2;
 const PPS=.7;
-const VER='32';
+const VER='33';
 const BOARD_ID='AKfycbyjKLegS_gT94f31GUnWfOott-m8R0j0CbU9SHU3p1n24sgtyfmyo6Mh5YEECFkZijc';
 function boardUrl(){return BOARD_ID?'https:'+'/'+'/script.google.com/macros/s/'+BOARD_ID+'/exec':'';}
 function nickOk(){return String(SET.name||'').trim().length>=2;}
@@ -675,7 +675,7 @@ function el(tag,props,html){const x=Object.assign(document.createElement(tag),pr
   box.before(el('p',{id:'endBest'})); $('endBest').style.cssText='color:#ffe07a;font-weight:bold;min-height:1.2em';
   const bl=$('btnLog'); bl.before(el('button',{id:'btnNext',onclick:()=>{if(dayIdx<0)return; pickDay(dayIdx+1); start();}},'다음 '+T.stage+' ▶')); bl.before(el('button',{className:'sub',onclick:home},T.stage+' 고르기'));
   const m=el('div',{id:'menu',className:'ov hide'},'<div id="mVer" style="position:absolute;right:16px;bottom:12px;font-size:20px;font-weight:bold;opacity:.85">v'+VER+'</div><h2 id="mTitle">잠시 멈춤</h2><p id="mLive" class="hide" style="color:#ffe07a">실시간은 멈추지 않습니다</p><div style="display:flex;flex-wrap:wrap;justify-content:center;gap:16px 44px;align-items:flex-start;margin-top:8px">'
-    +'<div class="col" style="min-width:250px"><button id="mResume">계속하기</button><button id="mRestart" class="sub">처음부터 다시</button><button id="mQuit" class="sub">그만하기</button>'+(FULL_OK?'<button id="mFull" class="sub"></button>':'<span id="mFull" class="hide"></span>')+'<button id="mAway" class="sub'+(TOP?'':' hide')+'"></button><button id="mHelp" class="sub'+(T.guide?'':' hide')+'">도움말</button></div>'
+    +'<div class="col" style="min-width:250px"><button id="mResume">계속하기</button><button id="mRestart" class="sub">처음부터 다시</button><button id="mQuit" class="sub">그만하기</button>'+(FULL_OK?'<button id="mFull" class="sub"></button>':'<span id="mFull" class="hide"></span>')+'<button id="mAway" class="sub'+(TOP?'':' hide')+'"></button><button id="mHelp" class="sub'+(T.guide?'':' hide')+'">도움말</button><button id="mRank" class="sub'+(boardUrl()?'':' hide')+'">순위</button></div>'
     +'<div class="col" style="min-width:300px"><div style="display:flex;gap:8px;align-items:center"><button id="mMute" class="sub" style="min-width:110px"></button><input id="mVol" type="range" min="0" max="100" style="flex:1"></div>'
     +(navigator.vibrate?'<button id="mVib" class="sub"></button>':'<span id="mVib" class="hide"></span>')
     +'<button id="mLinks" class="sub"></button>'
@@ -688,7 +688,7 @@ function el(tag,props,html){const x=Object.assign(document.createElement(tag),pr
     +(T.guide||[]).map(b=>'<div class="blk"><h3>'+b[0]+'</h3>'+b[1].map(r=>'<p><b>'+r[0]+'</b>'+r[1]+'</p>').join('')+'</div>').join('')+'</div><div><button id="helpX">닫기</button></div>');
   cv.parentNode.appendChild(hp); $('helpX').onclick=helpClose; $('mHelp').onclick=helpOpen;
   const rk=el('div',{id:'rank',className:'ov hide'},'<h2>순위</h2><p style="opacity:.75;margin-top:0">별명마다 가장 많이 되찾은 판</p><div id="rankBody"></div><div><button id="rankX">닫기</button></div>');
-  cv.parentNode.appendChild(rk); $('rankX').onclick=rankClose;
+  cv.parentNode.appendChild(rk); $('rankX').onclick=rankClose; $('mRank').onclick=rankOpen;
   $('mResume').onclick=menuClose; $('mRestart').onclick=restart; $('mQuit').onclick=()=>{paused=false; finish(true,true);}; $('mFull').onclick=fullToggle; $('mAway').onclick=awayToggle;
   $('mMute').onclick=muteToggle; $('mVol').oninput=e=>{SET.vol=e.target.value/100; SET.mute=false; applyVol(); saveSet(); menuSync();};
   $('mVib').onclick=()=>{SET.vib=!SET.vib; saveSet(); menuSync(); vib(40);}; $('mLinks').onclick=linksToggle; $('mSlow').onclick=()=>setSpeed(-1); $('mFast').onclick=()=>setSpeed(1);
