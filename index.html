@@ -54,7 +54,7 @@ const SPEEDS=[1,2,3,5,7,10];
 let speed=10,paused=false,brk=false;
 let PXP=1.2;
 const PPS=.7;
-const VER='49';
+const VER='50';
 const TOUCH=q.get('touch')?q.get('touch')==='1':matchMedia('(hover:none) and (pointer:coarse)').matches;
 const BOARD_ID='AKfycbyjKLegS_gT94f31GUnWfOott-m8R0j0CbU9SHU3p1n24sgtyfmyo6Mh5YEECFkZijc';
 function boardUrl(){return BOARD_ID?'https:'+'/'+'/script.google.com/macros/s/'+BOARD_ID+'/exec':'';}
@@ -124,7 +124,7 @@ const T={key:'wind_chaser',quit:'뱃머리를 돌렸다',stage:'항해',
   money:(v,sign)=>(sign&&v>=0?'+':'')+v+' G'};
 const ROCKS=Array.from({length:70},(_,i)=>({x:(i*397)%1500,y:(i*251)%640,k:i%7===0?0:i%7===1?1:2,s:.6+(i%5)*.2}));
 function gainNow(){return S.openMark?openGain(ci()):null;}
-const PSC=.8,HSC=.78;
+const PSC=.7,HSC=.68;
 function ambience(){
   const w=AC.createBufferSource(); w.buffer=noiseBuf; w.loop=true;
   const f=AC.createBiquadFilter(); f.type='lowpass'; f.frequency.value=500;
