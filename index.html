@@ -54,7 +54,7 @@ const SPEEDS=[1,2,3,5,7,10];
 let speed=10,paused=false,brk=false;
 let PXP=1.2;
 const PPS=.7;
-const VER='50';
+const VER='51';
 const TOUCH=q.get('touch')?q.get('touch')==='1':matchMedia('(hover:none) and (pointer:coarse)').matches;
 const BOARD_ID='AKfycbyjKLegS_gT94f31GUnWfOott-m8R0j0CbU9SHU3p1n24sgtyfmyo6Mh5YEECFkZijc';
 function boardUrl(){return BOARD_ID?'https:'+'/'+'/script.google.com/macros/s/'+BOARD_ID+'/exec':'';}
@@ -542,11 +542,11 @@ const FULL_OK=COARSE?FS_OK:true;
 function isBig(){return !!document.fullscreenElement||(!COARSE&&fitw);}
 let BXW=236,BTN={},SPA=50,SP=[0,0,200,24],LY=0,GY=0,TL=[0,0],BS=[0,0];
 function setMode(pt,ph){
-  PT=pt; W=pt?540:960; H=pt?(ph||960):(ph||540); TY=pt?300:150+Math.round((H-540)*.5);
+  PT=pt; W=pt?540:960; H=pt?(ph||960):(ph||540); TY=pt?320:150+Math.round((H-540)*.5);
   PXP=pt?.9:1.2; HY=pt?48:0;
   cv.width=W; cv.height=H; cv.style.aspectRatio=W+' / '+H;
   BXW=pt?256:236;
-  if(pt){SPA=62; SP=[14,12,192,46]; LY=78; GY=126; TL=[0,2]; BS=[256,-28];
+  if(pt){SPA=62; SP=[14,12,192,46]; LY=98; GY=146; TL=[0,2]; BS=[256,-28];
     BTN=FULL_OK?{pause:[206,12,130,46],snd:[336,12,95,46],full:[431,12,95,46]}:{pause:[206,12,190,46],snd:[396,12,130,46],full:[431,12,95,46]};}
   else{SPA=50; SP=[W-214,60,200,24]; LY=0; GY=0; TL=[0,0]; BS=[0,0];
     BTN={pause:[W-214,88,FULL_OK?104:152,36],snd:[FULL_OK?W-106:W-58,88,44,36],full:[W-58,88,44,36]};}
@@ -566,15 +566,16 @@ function drawExtra(){
   if(FULL_OK){b=BTN.full; const fs=isBig(),x0=b[0]+12+iox,y0=b[1]+9+oy,x1=b[0]+32+iox,y1=b[1]+27+oy,c=fs?-6:6; g.strokeStyle=ink; g.beginPath();
     for(const [x,y,dx,dy] of [[x0,y0,1,1],[x1,y0,-1,1],[x0,y1,1,-1],[x1,y1,-1,-1]]){const px=fs?x+dx*6:x,py=fs?y+dy*6:y; g.moveTo(px+dx*c,py); g.lineTo(px,py); g.lineTo(px,py+dy*c);} g.stroke();}
   const pr=(S.gt%STAGE_SEC)/STAGE_SEC,rem=Math.max(0,STAGE_SEC-S.gt%STAGE_SEC),bx=90,bw=BXW-190;
+  const rh=PT?44:24,ro=(rh-24)/2,fb='bold '+(PT?15:13)+'px sans-serif';
   g.save(); g.translate(TL[0],TL[1]);
-  g.fillStyle=bg; g.fillRect(14,60,BXW,24); g.fillStyle=dim; g.font='12px sans-serif'; g.textAlign='left'; g.fillStyle=ink; g.font='bold 13px sans-serif'; g.fillText(T.round+' '+S.wave,22,77);
+  g.fillStyle=bg; g.fillRect(14,60,BXW,rh); g.translate(0,ro); g.textAlign='left'; g.fillStyle=ink; g.font=fb; g.fillText(T.round+' '+S.wave,22,77);
   g.fillStyle='#0a2a40'; g.fillRect(bx,69,bw,6); const sg=g.createLinearGradient(bx,0,bx+bw,0); sg.addColorStop(0,'#ffe07a'); sg.addColorStop(1,'#ff7a3c'); g.fillStyle=sg; g.fillRect(bx,69,bw*pr,6);
   g.fillStyle='#ffd45c'; g.beginPath(); g.arc(bx+bw*pr,72,6,0,7); g.fill();
-  g.fillStyle=ink; g.font='bold 13px sans-serif'; g.textAlign='right'; g.fillText((rem>=3600?Math.floor(rem/3600)+':'+String(Math.floor(rem%3600/60)).padStart(2,'0'):Math.floor(rem/60))+':'+String(Math.floor(rem%60)).padStart(2,'0'),BXW-52,77);
-  g.fillStyle=dim; g.font='13px sans-serif'; g.fillText('짝 '+S.pairs,BXW+8,77);
-  g.restore(); g.save(); g.translate(BS[0],BS[1]+(PT?2:0)); if(PT){g.strokeStyle='rgba(143,196,222,.35)'; g.lineWidth=1; g.beginPath(); g.moveTo(14.5,90); g.lineTo(14.5,110); g.stroke();}
-  g.fillStyle=bg; g.fillRect(14,88,BXW,22+(PT?2:0)); g.fillStyle=dim; g.font='12px sans-serif'; g.textAlign='left'; g.fillText(dayName(),22,103);
-  g.textAlign='right'; g.fillStyle=GOLD; g.font='bold 13px sans-serif'; g.fillText('최고 '+(BEST[DAY]!=null?T.money(BEST[DAY],true):'–'),BXW+8,103+(PT?1:0)); g.restore();
+  g.fillStyle=ink; g.font=fb; g.textAlign='right'; g.fillText((rem>=3600?Math.floor(rem/3600)+':'+String(Math.floor(rem%3600/60)).padStart(2,'0'):Math.floor(rem/60))+':'+String(Math.floor(rem%60)).padStart(2,'0'),BXW-52,77);
+  g.fillStyle=dim; g.font=(PT?15:13)+'px sans-serif'; g.fillText('짝 '+S.pairs,BXW+8,77);
+  g.restore(); g.save(); g.translate(BS[0],BS[1]+(PT?2:0)); if(PT){g.strokeStyle='rgba(143,196,222,.35)'; g.lineWidth=1; g.beginPath(); g.moveTo(14.5,92); g.lineTo(14.5,128); g.stroke();}
+  g.fillStyle=bg; g.fillRect(14,88,BXW,PT?44:22); g.translate(0,PT?12:0); g.fillStyle=dim; g.font=(PT?14:12)+'px sans-serif'; g.textAlign='left'; g.fillText(dayName(),22,103);
+  g.textAlign='right'; g.fillStyle=GOLD; g.font=fb; g.fillText('최고 '+(BEST[DAY]!=null?T.money(BEST[DAY],true):'–'),BXW+8,103); g.restore();
   if(liveLost()){g.fillStyle='rgba(120,10,10,.85)'; g.fillRect(W/2-160,TY+70,320,58); g.fillStyle='#fff'; g.textAlign='center'; g.font='bold 22px sans-serif'; g.fillText('신호 끊김',W/2,TY+96);
     g.font='13px sans-serif'; g.fillText('다시 붙을 때까지 포를 쏠 수 없다',W/2,TY+117);}
 }
