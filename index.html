@@ -32,7 +32,7 @@
     <p style="margin:0 0 6px;letter-spacing:.5em;color:#ffe9a8;font-size:clamp(14px,2.6vw,22px)">바람 추격자</p>
     <p>달아나는 해적선을 쫓아 금화를 되찾아라.</p>
     <p style="color:#ffe07a"><b>처음이라면 꼭 '이야기 보기'부터.</b> 이야기를 봐야 게임이 이해됩니다.</p>
-    <p class="keys"><b>A</b>/<b>←</b>/화면 왼쪽 누르기 = <b style="color:#ff6f5e;border:0;background:none;padding:0">왼쪽 포</b> &nbsp;&nbsp; <b>D</b>/<b>→</b>/화면 오른쪽 누르기 = <b style="color:#6fb1ff;border:0;background:none;padding:0">오른쪽 포</b></p>
+    <p class="keys" id="startKeys"><b>A</b>/<b>←</b>/화면 왼쪽 누르기 = <b style="color:#ff6f5e;border:0;background:none;padding:0">왼쪽 포</b> &nbsp;&nbsp; <b>D</b>/<b>→</b>/화면 오른쪽 누르기 = <b style="color:#6fb1ff;border:0;background:none;padding:0">오른쪽 포</b></p>
     <p style="opacity:.75">나머지 조작은 '도움말'에 있습니다.</p>
     <div><button id="btnStart">출항</button></div>
   </div>
@@ -54,7 +54,8 @@ const SPEEDS=[1,2,3,5,7,10];
 let speed=10,paused=false,brk=false;
 let PXP=1.2;
 const PPS=.7;
-const VER='36';
+const VER='38';
+const TOUCH=q.get('touch')?q.get('touch')==='1':matchMedia('(hover:none) and (pointer:coarse)').matches;
 const BOARD_ID='AKfycbyjKLegS_gT94f31GUnWfOott-m8R0j0CbU9SHU3p1n24sgtyfmyo6Mh5YEECFkZijc';
 function boardUrl(){return BOARD_ID?'https:'+'/'+'/script.google.com/macros/s/'+BOARD_ID+'/exec':'';}
 function nickOk(){return String(SET.name||'').trim().length>=2;}
@@ -105,6 +106,11 @@ const LEFTC='#ff5a48',RIGHTC='#4a9bff',GOLD='#ffe07a';
 const BAD='#ff9a8a';
 const T={key:'wind_chaser',quit:'뱃머리를 돌렸다',stage:'항해',
   help:['<b>왼쪽 포</b> : A · ← · 화면 왼쪽 절반 누르기 (마우스 · 손가락)','<b>오른쪽 포</b> : D · → · 화면 오른쪽 절반 누르기 · 마우스 오른쪽 단추','첫 발이 줄을 걸고, 반대쪽 포가 끊어야 금화가 된다','<b>속도</b> ↑ ↓ &nbsp; <b>멈춤</b> P · Esc &nbsp; <b>소리</b> M &nbsp; <b>창에 맞춤</b> F &nbsp; <b>끝난 짝 선</b> L'],
+  keysT:'화면 <b style="color:#ff6f5e;border:0;background:none;padding:0">왼쪽</b>을 누르면 왼쪽 포 &nbsp;&nbsp; 화면 <b style="color:#6fb1ff;border:0;background:none;padding:0">오른쪽</b>을 누르면 오른쪽 포',
+  helpT:['<b>왼쪽 포</b> : 화면 왼쪽 절반 누르기','<b>오른쪽 포</b> : 화면 오른쪽 절반 누르기','첫 발이 줄을 걸고, 반대쪽 포가 끊어야 금화가 된다','<b>속도</b> 오른쪽 위 ◀ ▶ &nbsp; <b>멈춤 · 소리</b> 그 아래 단추'],
+  guideT:[['쏘기',[['왼쪽 포','화면 왼쪽 누르기'],['오른쪽 포','화면 오른쪽 누르기'],['한 짝','첫 발로 줄 걸기, 반대쪽 포로 끊기']]],
+    ['화면 단추',[['속도','오른쪽 위 ◀ ▶'],['멈춤 메뉴','속도 아래 멈춤 단추'],['소리','멈춤 옆 스피커 단추'],['끝난 짝 선','멈춤 메뉴 안의 단추']]],
+    ['화면 보기',[['STAGE','5분마다 결산 · 쉬는 시간'],['LIFE','0 이 되면 가라앉는다'],['줄 때','금화를 잃을 때 · 줄이 불리하게 끌릴 때'],['찰 때','금화를 되찾을 때 · 스테이지마다 +20'],['GOLD','되찾은 금화'],['WIND','바람 방향과 세기 (깃발도)'],['테두리 빛','노랑 = 유리, 빨강 = 불리']]]],
   guide:[['쏘기',[['왼쪽 포','A · ← · 화면 왼쪽 누르기'],['오른쪽 포','D · → · 화면 오른쪽 누르기'],['한 짝','첫 발로 줄 걸기, 반대쪽 포로 끊기']]],
     ['그 밖의 키',[['속도','↑ ↓ (화면의 ◀ ▶)'],['멈춤 메뉴','P · Esc'],['소리','M'],['창에 맞춤','F'],['끝난 짝 선','L']]],
     ['화면 보기',[['STAGE','5분마다 결산 · 쉬는 시간'],['LIFE','0 이 되면 가라앉는다'],['줄 때','금화를 잃을 때 · 줄이 불리하게 끌릴 때'],['찰 때','금화를 되찾을 때 · 스테이지마다 +20'],['GOLD','되찾은 금화'],['WIND','바람 방향과 세기 (깃발도)'],['테두리 빛','노랑 = 유리, 빨강 = 불리']]]],
@@ -335,7 +341,7 @@ function drawHud(){
     const sz=need?46+6*Math.sin(S.gt*10):loaded?36:30;
     g.fillStyle=loaded?c:'#4a3a30'; g.globalAlpha=need?1:loaded?.85:.6; g.fillRect(x-sz/2,y-sz/2,sz,sz);
     g.strokeStyle=need?'#fff':'#1a0d06'; g.lineWidth=need?3:2; g.strokeRect(x-sz/2,y-sz/2,sz,sz);
-    g.fillStyle=loaded?'#fff':'#8a7a6a'; g.font='bold '+Math.round(sz*.6)+'px Georgia'; g.fillText(s<0?'A':'D',x,y+sz*.21);
+    g.fillStyle=loaded?'#fff':'#8a7a6a'; g.font='bold '+Math.round(sz*.6)+'px Georgia'; g.fillText(TOUCH?(s<0?'◀':'▶'):(s<0?'A':'D'),x,y+sz*.21);
     g.font='bold 14px Georgia'; g.fillStyle=need?'#fff':loaded?'#eaf6ff':'#8a7a6a'; g.fillText(need?T.go:loaded?(s<0?T.left:T.right):T.spent,x,H-10); g.globalAlpha=1;}
   if(S.banner.t>0){g.globalAlpha=Math.min(1,S.banner.t/.4); g.fillStyle='#ffe9a8'; g.font='bold 54px Georgia'; g.strokeStyle='#0b4a6e'; g.lineWidth=5;
     g.strokeText(S.banner.txt,W/2,TY+140); g.fillText(S.banner.txt,W/2,TY+140); g.globalAlpha=1;}
@@ -672,6 +678,7 @@ function el(tag,props,html){const x=Object.assign(document.createElement(tag),pr
   $('join').onchange=e=>{SET.join=e.target.checked; saveSet(); joinSync(); if(SET.join)$('nick').focus();}; joinSync();
   $('nick').value=String(SET.name||'').slice(0,12); $('nick').oninput=e=>{SET.name=e.target.value.slice(0,12); saveSet(); if(nickOk()){e.target.style.borderColor=''; $('nickMsg').textContent='';}};
   if(T.intro&&typeof drawIntro==='function')$('btnStart').parentNode.appendChild(el('button',{id:'btnStory',className:storyDone()?'sub':'story',onclick:introOpen},'이야기 보기'));
+  if(TOUCH&&T.keysT&&$('startKeys'))$('startKeys').innerHTML=T.keysT;
   if(T.guide)$('btnStart').parentNode.appendChild(el('button',{className:'sub',onclick:helpOpen},'도움말'));
   if(boardUrl()){$('btnStart').parentNode.appendChild(el('button',{className:'sub',onclick:rankOpen},'순위')); $('btnLog').before(el('button',{className:'sub',onclick:rankOpen},'순위'));}
   const tb=$('endTbl'),box=el('div'); box.style.cssText='display:flex;flex-wrap:wrap;gap:6px 34px;justify-content:center;align-items:flex-start'; tb.before(box); box.appendChild(tb); box.appendChild(el('table',{id:'endTop'}));
@@ -683,12 +690,12 @@ function el(tag,props,html){const x=Object.assign(document.createElement(tag),pr
     +(navigator.vibrate?'<button id="mVib" class="sub"></button>':'<span id="mVib" class="hide"></span>')
     +'<button id="mLinks" class="sub"></button>'
     +'<div style="display:flex;gap:8px;align-items:center"><button id="mSlow" class="sub">◀</button><span id="mSpeed" style="flex:1;text-align:center;font-size:16px"></span><button id="mFast" class="sub">▶</button></div>'
-    +'<div class="help">'+(T.help||[]).map(s=>'<p>'+s+'</p>').join('')+'</div></div></div>');
+    +'<div class="help">'+((TOUCH&&T.helpT)||T.help||[]).map(s=>'<p>'+s+'</p>').join('')+'</div></div></div>');
   const bk=el('div',{id:'brk',className:'ov hide'},'<h2 id="brkTitle"></h2><table id="brkTbl"></table><div><button id="brkNext"></button><button id="brkHome" class="sub">항구로 돌아가기</button></div>');
   cv.parentNode.appendChild(bk); $('brkNext').onclick=brkClose; $('brkHome').onclick=()=>{brkHide(); finish(true);};
   cv.parentNode.appendChild(m);
   const hp=el('div',{id:'help',className:'ov hide'},'<h2>도움말</h2><div class="grid">'
-    +(T.guide||[]).map(b=>'<div class="blk"><h3>'+b[0]+'</h3>'+b[1].map(r=>'<p><b>'+r[0]+'</b>'+r[1]+'</p>').join('')+'</div>').join('')+'</div><div><button id="helpX">닫기</button></div>');
+    +((TOUCH&&T.guideT)||T.guide||[]).map(b=>'<div class="blk"><h3>'+b[0]+'</h3>'+b[1].map(r=>'<p><b>'+r[0]+'</b>'+r[1]+'</p>').join('')+'</div>').join('')+'</div><div><button id="helpX">닫기</button></div>');
   cv.parentNode.appendChild(hp); $('helpX').onclick=helpClose; $('mHelp').onclick=helpOpen;
   const rk=el('div',{id:'rank',className:'ov hide'},'<h2>순위</h2><p style="opacity:.75;margin-top:0">별명마다 가장 많이 되찾은 판</p><div id="rankBody"></div><div><button id="rankX">닫기</button></div>');
   cv.parentNode.appendChild(rk); $('rankX').onclick=rankClose; $('mRank').onclick=rankOpen;
