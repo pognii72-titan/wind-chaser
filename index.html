@@ -54,7 +54,7 @@ const SPEEDS=[1,2,3,5,7,10];
 let speed=10,paused=false,brk=false;
 let PXP=1.2;
 const PPS=.7;
-const VER='59';
+const VER='60';
 const TOUCH=q.get('touch')?q.get('touch')==='1':matchMedia('(hover:none) and (pointer:coarse)').matches;
 const BOARD_ID='AKfycbyjKLegS_gT94f31GUnWfOott-m8R0j0CbU9SHU3p1n24sgtyfmyo6Mh5YEECFkZijc';
 function boardUrl(){return BOARD_ID?'https:'+'/'+'/script.google.com/macros/s/'+BOARD_ID+'/exec':'';}
@@ -446,13 +446,13 @@ function draw(){
   drawHud();
 }
 const KEY=T.key,RUNKEY=KEY+'_runs';
-const SET={vol:.5,mute:false,vib:true,speed:3,day:'',away:false,fit:false,links:true,name:'',join:false};
+const SET={vol:.5,mute:false,vib:true,speed:2,day:'',away:false,fit:false,links:true,name:'',join:false};
 let BEST={};
 try{Object.assign(SET,JSON.parse(localStorage.getItem(KEY+'_set')||'{}')); BEST=JSON.parse(localStorage.getItem(KEY+'_best')||'{}');
   const o=JSON.parse(localStorage.getItem(KEY+'_open')||'null');
   if(o&&o.day!=null){if(BEST[o.day]==null||o.score>BEST[o.day])BEST[o.day]=o.score; localStorage.setItem(KEY+'_best',JSON.stringify(BEST)); localStorage.removeItem(KEY+'_open');}}catch(e){}
 function saveSet(){try{localStorage.setItem(KEY+'_set',JSON.stringify(SET));}catch(e){}}
-speed=+(q.get('speed')||SET.speed||3); if(!SPEEDS.includes(speed)&&!q.get('speed'))speed=3;
+speed=+(q.get('speed')||SET.speed||2); if(!SPEEDS.includes(speed)&&!q.get('speed'))speed=2;
 const TOP=window.top===window.self;
 const AWAY_Q=q.get('away'),FIT_Q=q.get('fit');
 let away=AWAY_Q!=null?AWAY_Q==='1':!!SET.away;
@@ -633,7 +633,7 @@ function loop(ts){
 function start(){if(isLive()&&!liveReady())return; boardAsk(); paused=false; menuHide(); brkHide(); audioInit(); if(AC.state==='suspended')AC.resume(); reset(); S.run=true;
   if(isLive()){S.t=S.ti=N-1; S.cam=P[N-1];} else {SET.day=DAY; saveSet(); const at=q.get('at'),s0=Math.max(0,Math.min(N-2,at!=null?+at||0:Math.floor(Math.random()*Math.max(1,N-START_KEEP)))); S.t=S.ti=s0; S.from=s0; S.cam=P[s0];}
   $('start').classList.add('hide'); $('end').classList.add('hide'); window.focus(); cv.focus();}
-function pickDay(k){if(S&&S.run)return; if(isLive()){LV.on=false; speed=SPEEDS.includes(+SET.speed)?+SET.speed:3;} loadDay(k); reset(); SET.day=DAY; saveSet(); dayRow();}
+function pickDay(k){if(S&&S.run)return; if(isLive()){LV.on=false; speed=SPEEDS.includes(+SET.speed)?+SET.speed:2;} loadDay(k); reset(); SET.day=DAY; saveSet(); dayRow();}
 function dayRow(){
   $('dayRow').innerHTML=DAYS.map((d,i)=>'<button class="sub day'+(i===dayIdx?' on':'')+'" data-i="'+i+'">'+(i+1)+T.stage+(BEST[d.day]!=null?'<br><small>'+(BEST[d.day]>0?'★ ':'')+T.money(BEST[d.day],true)+'</small>':'<br><small>&nbsp;</small>')+'</button>').join('')
     +(LV&&LV.seen?'<button class="sub day'+(dayIdx<0?' on':'')+'" data-i="-1">실시간<br><small>'+(LV.ended?'끝남':LV.d?'항해 중':'대기')+'</small></button>':'');
