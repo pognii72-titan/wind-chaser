@@ -54,7 +54,7 @@ const SPEEDS=[1,2,3,5,7,10];
 let speed=10,paused=false,brk=false;
 let PXP=1.2;
 const PPS=.7;
-const VER='61';
+const VER='62';
 const TOUCH=q.get('touch')?q.get('touch')==='1':matchMedia('(hover:none) and (pointer:coarse)').matches;
 const BOARD_ID='AKfycbyjKLegS_gT94f31GUnWfOott-m8R0j0CbU9SHU3p1n24sgtyfmyo6Mh5YEECFkZijc';
 function boardUrl(){return BOARD_ID?'https:'+'/'+'/script.google.com/macros/s/'+BOARD_ID+'/exec':'';}
@@ -774,7 +774,7 @@ $('btnStart').onclick=tryStart; $('btnAgain').onclick=start;
 $('btnLog').onclick=()=>{
   const rows=['sec,act,hand,from,x,xr,xl,hit,sum,why,speed,wind'].concat(S.log.map(l=>[l.sec,l.act,l.hand,l.from,l.x,l.xr,l.xl,l.hit,l.sum,l.why,l.speed,l.wind].join(',')));
   const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([rows.join('\n')],{type:'text/csv'}));
-  a.download=KEY+'_'+DAY+'_'+Date.now()+'.csv'; a.click();
+  const ts=Date.now(); a.download=KEY+'_'+ts+'_'+((dayIdx+1)*7919+ts%100000)+'.csv'; a.click();
 };
 {
   const want=q.get('day'); let k=DAYS.findIndex(d=>d.day===want); if(k<0&&want&&DAYS[+want-1])k=+want-1;
